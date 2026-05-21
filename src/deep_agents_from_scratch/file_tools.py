@@ -1,9 +1,3 @@
-"""Virtual file system tools for agent state management.
-
-This module provides tools for managing a virtual filesystem stored in agent state,
-enabling context offloading and information persistence across agent interactions.
-"""
-
 from typing import Annotated
 
 from langchain_core.messages import ToolMessage

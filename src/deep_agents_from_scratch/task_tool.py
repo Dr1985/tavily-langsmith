@@ -1,23 +1,14 @@
-"""Task delegation tools for context isolation through sub-agents.
-
-This module provides the core infrastructure for creating and managing sub-agents
-with isolated contexts. Sub-agents prevent context clash by operating with clean
-context windows containing only their specific task description.
-"""
-
+#task_tool.py 是负责创建和调用子代理的任务工具模块，
+# 核心作用是把任务交给指定 sub-agent，并把结果带回主 agent。
 from typing import Annotated, NotRequired
 from typing_extensions import TypedDict
-
 from langchain_core.messages import ToolMessage
 from langchain_core.tools import BaseTool, InjectedToolCallId, tool
 from langgraph.prebuilt import InjectedState  # updated 1.0
 from langchain.agents import create_agent  # updated 1.0
-
 from langgraph.types import Command
-
 from deep_agents_from_scratch.prompts import TASK_DESCRIPTION_PREFIX
 from deep_agents_from_scratch.state import DeepAgentState
-
 
 class SubAgent(TypedDict):
     """Configuration for a specialized sub-agent."""

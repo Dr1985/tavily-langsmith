@@ -1,9 +1,3 @@
-"""Prompt templates and tool descriptions for deep agents from scratch.
-
-This module contains all the system prompts, tool descriptions, and instruction
-templates used throughout the deep agents educational framework.
-"""
-
 WRITE_TODOS_DESCRIPTION = """Create and manage structured task lists for tracking progress through complex workflows.
 
 ## When to Use
