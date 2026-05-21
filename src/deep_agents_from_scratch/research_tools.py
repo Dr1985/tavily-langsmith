@@ -22,7 +22,7 @@ from deep_agents_from_scratch.prompts import SUMMARIZE_WEB_SEARCH
 from deep_agents_from_scratch.state import DeepAgentState
 
 # Summarization model 
-summarization_model = init_chat_model(model="openai:gpt-4o-mini")
+summarization_model = init_chat_model(model="openai:qwen3.5-flash")
 tavily_client = TavilyClient()
 
 class Summary(BaseModel):
@@ -32,7 +32,7 @@ class Summary(BaseModel):
 
 def get_today_str() -> str:
     """Get current date in a human-readable format."""
-    return datetime.now().strftime("%a %b %-d, %Y")
+    return datetime.now().strftime("%a %b %#d, %Y")
 
 def run_tavily_search(
     search_query: str, 
